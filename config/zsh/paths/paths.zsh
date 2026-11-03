@@ -15,13 +15,18 @@ zdot_path_append() {
 }
 
 # Homebrew
-if [ -x /opt/homebrew/bin/brew ]; then
-    eval "$(/opt/homebrew/bin/brew shellenv)"
-elif [ -x /usr/local/bin/brew ]; then
-    eval "$(/usr/local/bin/brew shellenv)"
-elif [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
-    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-fi
+# "brew shellenv" takes about 15 ms, so use the cache. A brew update changes shellenv.sh, which runs it again.
+for zdot_brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+    [ -x "$zdot_brew" ] || continue
+    zdot_brew_key=()
+    zmodload -F zsh/stat b:zstat
+    zstat -A zdot_brew_key +mtime "${zdot_brew:A:h:h}/Library/Homebrew/cmd/shellenv.sh" 2>/dev/null
+    if zdot_init_cache brew "${zdot_brew:A} $zdot_brew_key" "$zdot_brew" shellenv zsh; then
+        . "$REPLY"
+    fi
+    break
+done
+unset zdot_brew zdot_brew_key
 
 # Local bin
 zdot_path_prepend "$HOME/.local/bin"

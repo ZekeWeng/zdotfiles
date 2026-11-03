@@ -22,6 +22,25 @@ else
     export LANG="C.UTF-8"
 fi
 
+# Cache for slow setup commands
+# "zdot_init_cache NAME KEY CMD..." saves the output of CMD, then sets REPLY to the path of the file.
+# The caller sources REPLY at the top level, because "typeset" in a function makes a local variable.
+# A new KEY, such as a new binary path after an upgrade, runs CMD again.
+# After a change to how a file makes its cache, delete ~/.cache/zsh/init. The next shell makes it again.
+zdot_init_cache() {
+    REPLY="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/init/$1.zsh"
+    local key="# $2" first=""
+    [ -f "$REPLY" ] && read -r first <"$REPLY"
+    [ "$first" = "$key" ] && return 0
+    command mkdir -p "${REPLY:h}"
+    if { print -r -- "$key" && "${@:3}"; } >|"$REPLY.$$" 2>/dev/null; then
+        command mv -f "$REPLY.$$" "$REPLY"
+    else
+        command rm -f "$REPLY.$$"
+        return 1
+    fi
+}
+
 # Local overrides
 # This file is first, because it sets zdot_company for the secrets below.
 if [ -f "$HOME/.zshenv.local" ]; then

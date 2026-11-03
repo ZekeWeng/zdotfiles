@@ -39,13 +39,39 @@ if [ -n "${zdot_company_dir:-}" ] && [ -f "$zdot_company_dir/aliases.zsh" ]; the
 fi
 
 # Prompt
-if command -v starship >/dev/null 2>&1; then
-    eval "$(starship init zsh)"
+# Use the cache for "starship init zsh". A new binary or a changed config runs it again.
+# The cache keeps the value of PROMPT2, so a new shell does not run starship for it.
+# Without right_format in the config, RPROMPT is always empty. The cache drops it.
+# Thus, each prompt runs starship one time, not two times.
+_zdot_starship_init() {
+    local config="$1" init line right=""
+    [ -r "$config" ] && [[ "$(<"$config")" == (|*$'\n')right_format* ]] && right=1
+    init="$(starship init zsh)" || return
+    for line in "${(@f)init}"; do
+        case "$line" in
+            # STARSHIP_SHELL=zsh adds the %{ %} marks, so zsh measures the width of the prompt correctly.
+            PROMPT2=*) print -r -- "PROMPT2=${(q)$(STARSHIP_SHELL=zsh starship prompt --continuation)}" ;;
+            RPROMPT=*) if [ -n "$right" ]; then print -r -- "$line"; fi ;;
+            *) print -r -- "$line" ;;
+        esac
+    done
+}
+if (( $+commands[starship] )); then
+    zdot_starship_config="${STARSHIP_CONFIG:-$XDG_CONFIG_HOME/starship.toml}"
+    zdot_starship_key=()
+    zmodload -F zsh/stat b:zstat
+    zstat -A zdot_starship_key +mtime "$zdot_starship_config" 2>/dev/null
+    zdot_starship_key="${commands[starship]:A} $zdot_starship_key"
+    if zdot_init_cache starship "$zdot_starship_key" _zdot_starship_init "$zdot_starship_config"; then
+        . "$REPLY"
+    fi
+    unset zdot_starship_config zdot_starship_key
 fi
+unfunction _zdot_starship_init
 
 # zoxide
-if command -v zoxide >/dev/null 2>&1; then
-    eval "$(zoxide init zsh)"
+if (( $+commands[zoxide] )) && zdot_init_cache zoxide "${commands[zoxide]:A}" zoxide init zsh; then
+    . "$REPLY"
 fi
 
 # Local overrides

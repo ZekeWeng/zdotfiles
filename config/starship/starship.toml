@@ -105,9 +105,13 @@ description = 'Ahead/behind vs parent branch'
 when = true
 require_repo = true
 shell = ['sh']
+# One git call gives the branch and the parent. Each git call adds about 5 ms to each prompt.
+# Without a default branch, git prints "origin/HEAD" as it is.
 command = '''
-base=$(git symbolic-ref -q --short refs/remotes/origin/HEAD 2>/dev/null) || base=main
-[ "$(git rev-parse --abbrev-ref HEAD 2>/dev/null)" = "${base#origin/}" ] && exit 0
+set -- $(git rev-parse --abbrev-ref HEAD origin/HEAD 2>/dev/null)
+base=${2:-main}
+[ "$base" = origin/HEAD ] && base=main
+[ "$1" = "${base#origin/}" ] && exit 0
 set -- $(git rev-list --left-right --count "$base...HEAD" 2>/dev/null)
 [ "$#" -eq 2 ] || exit 0
 [ "$1" -eq 0 ] && [ "$2" -eq 0 ] && exit 0

@@ -5,10 +5,10 @@ if ! command -v fzf >/dev/null 2>&1; then
 fi
 
 # Keys and completions
-if zdot_fzf_setup="$(fzf --zsh 2>/dev/null)"; then
-    eval "$zdot_fzf_setup"
+# Use the cache for "fzf --zsh". A new binary path, such as after an upgrade, runs it again.
+if zdot_init_cache fzf "${commands[fzf]:A}" fzf --zsh; then
+    . "$REPLY"
 fi
-unset zdot_fzf_setup
 
 # fd
 if command -v fd >/dev/null 2>&1; then
