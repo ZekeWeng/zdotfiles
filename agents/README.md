@@ -12,9 +12,9 @@ From the repo root, run `./agents/install-agents.sh`. To add a company layer, ad
 | Claude Code | `~/.claude/CLAUDE.md` | `~/.claude/skills` |
 | Cursor | Paste `AGENTS.md` into **Customize → Rules** | `~/.agents/skills` |
 | Pi | `~/.pi/agent/AGENTS.md` | `~/.agents/skills` |
-| North Code | `~/.north-code/userdata/north-opencode/engine/AGENTS.md` | `~/.agents/skills` |
+| North Code | `~/.north-code/AGENTS.md` | `~/.agents/skills` |
 
-After you edit `AGENTS.md` or a company `RULES.md`, run the script again. Codex, Pi, and North Code use a copy of the rules, and the copy does not change by itself. North Code reads one rules file, so its copy has `AGENTS.md` and the company `RULES.md`. The script writes it only when the North Code engine folder exists.
+After you edit `AGENTS.md` or a company `RULES.md`, run the script again. Codex, Pi, and North Code use a copy of the rules, and the copy does not change by itself. North Code reads one rules file, so its copy has `AGENTS.md` and the company `RULES.md`. The script writes it only when the `~/.north-code` folder exists. Do not use `~/.north-code/userdata/north-opencode/engine/AGENTS.md`. North Code owns that file, and it writes the file again.
 
 ### Deny rules for secrets
 

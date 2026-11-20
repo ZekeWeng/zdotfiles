@@ -183,7 +183,7 @@ expect "install-agents: a claude in ~/.local/bin gets the skills" "$(count_entri
 # install-agents: the second run with a company changes nothing.
 cp -R "$copy/agents/companies/_template" "$copy/agents/companies/acme"
 agents_home="$tmp_dir/company-home"
-north_rules="$agents_home/.north-code/userdata/north-opencode/engine/AGENTS.md"
+north_rules="$agents_home/.north-code/AGENTS.md"
 mkdir -p "$(dirname "$north_rules")"
 : >"$north_rules"
 install_agents "$agents_home" "$real_claude:/usr/bin:/bin" acme >/dev/null
