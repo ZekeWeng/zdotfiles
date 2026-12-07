@@ -24,6 +24,7 @@ The argument is the target and the workload, such as `the build` or `api /search
 ## Hard stops
 
 - Do not report a speed that the benchmark did not measure.
+- Do not run the benchmark against a shared resource, such as a production database or a paid API.
 - Do not change the output to get speed, unless the user approves.
 - If a gain is less than the spread of the benchmark, it is not a gain.
 

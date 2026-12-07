@@ -33,3 +33,4 @@ The argument is a PR number, a path, or no text for the staged diff. Add `deep` 
 - The line and branch counts before and after.
 - The new tests and invariants, and the speed results if measured.
 - The skipped steps, with the reasons.
+- For a PR, the worktree path. The changes stay there, not committed.

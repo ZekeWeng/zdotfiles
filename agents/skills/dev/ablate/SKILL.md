@@ -24,13 +24,15 @@ The argument is a repo path. An empty argument uses the current repo. Replace te
 7. Audit each transcript. Record which files the agent opened. Record which text was only in the system prompt.
 8. Strip the branch names, the SHAs, and the notes from each diff and its built output. Give the outputs random labels.
 9. Grade the outputs with a separate judge model and with automated probe tests. Unblind only after all grades exist.
-10. Apply the prune rule from step 4. Delete the text that fails.
-11. For each failure mode that occurs in 2 or more runs, add a test or a lint. Do not add prose.
+10. Apply the prune rule from step 4. Show the scorecard and the text that fails. Wait for approval.
+11. Delete the approved text.
+12. For each failure mode that occurs in 2 or more runs, add a test or a lint. Do not add prose.
 
 ## Hard stops
 
 - Do not change the prune rule after the first run.
 - Do not grade an output when you know its condition.
+- Give the eval agents no secrets, no push access, and no access to shared resources.
 - Do not delete a limit from the Security rules, the approval rule, or the push rule.
 
 ## Output

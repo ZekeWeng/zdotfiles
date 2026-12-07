@@ -1,6 +1,6 @@
 ---
 name: critique
-description: Finds defects in a diff, PR, plan, or codebase. The default mode does one review of a diff. "deep" uses independent reviewers, each with a different review area. "audit" writes a design report for a full codebase. Use it before a change merges, or to find design problems. To fix the findings, use the fix or refactor skill.
+description: Finds defects in a diff, PR, plan, or codebase. The default mode does one review of a diff. "deep" uses independent reviewers, each with a different review area. "audit" writes a design report for a full codebase. Use it before a change merges, or to find design problems. To fix the findings, use the fix or refactor skill. To review and fix in one pass, use the improve skill.
 ---
 
 # Critique
