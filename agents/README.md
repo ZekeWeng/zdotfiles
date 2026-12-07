@@ -72,7 +72,7 @@ Each skill folder is in a section folder, such as `skills/dev/fix`. Company skil
 |-------|-----|
 | `learn` | Make a lesson from a session into a rule. |
 | `research` | Answer a question from the web and the codebase. |
-| `tutor` | Teach a subject with questions. |
+| `socratic-tutor` | Teach a subject to mastery with questions, a skill map, and a final test. It is a copy of [janestreet/agent_skills](https://github.com/janestreet/agent_skills). |
 
 ### Visualizations
 

@@ -94,6 +94,8 @@ while IFS= read -r f; do
         agents/skills/visualizations/statechart/*) continue ;;
         agents/skills/dev/create-formal-verification-skill/*) continue ;;
         agents/skills/dev/maintain-formal-verification-skill/*) continue ;;
+        # The socratic-tutor skill is a copy of github.com/janestreet/agent_skills. Keep it the same as upstream.
+        agents/skills/writing/socratic-tutor/*) continue ;;
     esac
     # The rules of .editorconfig: no trailing spaces, a final newline, LF line ends.
     if grep -nE '[[:space:]]+$' "$f" >/dev/null; then echo "$f: trailing spaces" >>"$format_errors"; fi
