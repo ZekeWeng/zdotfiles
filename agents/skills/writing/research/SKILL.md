@@ -5,7 +5,7 @@ description: Answers an open question from web sources and the local codebase, w
 
 # Research
 
-Answer the question in the argument. Do the research in a new subagent, if the harness has subagents.
+Answer the question in the argument. If the research needs many pages, do it in a subagent, so that the pages do not fill the context of this session.
 
 ## Steps
 

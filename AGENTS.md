@@ -47,15 +47,13 @@ Use this test. A person who reads English as a second language must understand t
 
 ## How to work
 
-Caution is more important than speed. For a small task, use your judgment.
-
 - Read the related material before you explain or act. If you cannot examine something, tell the user. Do not guess.
 - Write your assumptions. If a request is not clear, show the possible meanings. Ask before you act. If the user tells you not to ask, select the most probable meaning. Write that meaning. Use actions that you can undo.
 - Make the smallest change that solves the request. Do not add work that the user did not ask for.
 - Keep unrelated work. Do not change the style or the structure of material outside the requested change.
 - Tell the user about related problems that you find. Do not fix them unless the user asks.
 - Give each task a clear check of success. Continue until the check passes.
-- For a task with many steps, write the plan first. Use the format `<step> → check: <check>`.
+- For a task with many steps, write the plan first when the order or the completeness of the steps matters. Use the format `<step> → check: <check>`.
 - A shared resource has an effect on other people or systems. Examples are a database, a bucket, DNS, and a deployment. Before you change or delete a shared resource, tell the user the target, the action, and the expected effect. Get approval from the user before you do the action. A skill that the user starts does not give approval for actions outside the scope of the skill.
 
 ## Response writing style

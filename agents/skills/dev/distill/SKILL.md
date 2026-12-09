@@ -11,7 +11,7 @@ The argument is a path, a diff, or `staged`. An empty argument uses the files in
 
 1. Count the lines and the branches in the target. Branches are `if`, `else`, `case`, `?:`, `&&`/`||` guards, and `try`. Set the goal: 2 to 4 times fewer of each.
 2. Run the tests that cover the target. If no test covers it, write a check that gives the same result each time. Stop if no check can show the behavior before and after.
-3. Find the lint rules. Read the lint config of the repo. Search the web for the current strict lint rules for AI code in that language. Examples are `typescript-eslint` `strict-type-checked`, `switch-exhaustiveness-check`, `no-explicit-any`, Ruff with all rules, and `mypy --strict`. Write the rules that you will apply.
+3. Find the lint rules. Read the lint config of the repo. If the config is not strict, search the web for the current strict lint rules for AI code in that language. Examples are `typescript-eslint` `strict-type-checked`, `switch-exhaustiveness-check`, `no-explicit-any`, Ruff with all rules, and `mypy --strict`. Write the rules that you will apply.
 4. Question each abstraction from the top down. For each class, interface, layer, wrapper, factory, option, and helper, ask: "Does a second real caller use this?" If not, put its code inline. Delete it.
 5. Cut the branches:
    - Replace flags, optional fields, and type checks with a discriminated union and one exhaustive `switch` or `match`.
