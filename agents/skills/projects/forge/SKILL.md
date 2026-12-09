@@ -26,7 +26,7 @@ Build the project in the argument from the spec to the merged code, with one app
 3. Write a plan. Change only the module in the issue.
 4. Run the build commands of the repo, or `make all`. Fix each failure. Run the commands again until they pass.
 5. Commit the changes. Run `git push -u origin BRANCH`. Run `gh pr create --draft --head BRANCH --title TITLE --body BODY`. Replace `BRANCH` with the branch name. Replace `TITLE` with the commit subject. Replace `BODY` with a summary that has `Closes #ISSUE_NUMBER`.
-6. Load the critique skill. Do its steps on the PR. Fix the blocking findings. Commit the fixes. Push the branch.
+6. Review the PR with the code-review skill. Fix the blocking findings. Commit the fixes. Push the branch.
 7. Run `gh pr checks --watch`. If CI fails, load the fix skill. Do its steps 2 to 8 on the PR branch. Push the fix. Do not open a new PR. If fix step 2 cannot reproduce the failure, obey the hard stops below.
 8. Run `git fetch origin`. If the branch is behind, merge `origin/DEFAULT_BRANCH` into it. Run the build commands again. Push the branch. Run `gh pr checks --watch`. Run `gh pr ready`. Run `gh pr merge --squash --delete-branch`.
 
@@ -35,7 +35,7 @@ Give the issues that can run at the same time to subagents, if the harness has s
 ## 3. Finish
 
 1. Run the end-to-end check against the success checks.
-2. Do the critique steps in `deep` mode on the full project. Make an issue for each blocking finding. Do each issue as in part 2. Stop after a round with no blocking findings, or after 3 rounds.
+2. Review the full project with the code-review skill at the `high` level. Make an issue for each blocking finding. Do each issue as in part 2. Stop after a round with no blocking findings, or after 3 rounds.
 3. Write a README of 60 lines or fewer. Close the tracking issue with the demo output and the follow-ups.
 
 ## Hard stops

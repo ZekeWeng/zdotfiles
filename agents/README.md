@@ -52,18 +52,14 @@ Each skill folder is in a section folder, such as `skills/dev/fix`. Company skil
 |-------|-----|
 | `ablate` | Replace agent text with checks. Run a blinded eval. Delete the text that does not help. |
 | `bug-properties` | Turn each fixed bug into a property-based test. |
-| `changes` | Show the staged changes, the unstaged changes, a branch diff, PRs, or an overview. It only reads. |
 | `cleanup` | Remove the local branch and the worktree of a merged PR, and keep a backup ref. |
 | `create-formal-verification-skill` | Verify one property of the riskiest code with a formal tool, and write a project skill that checks it again. Only the user can start it. It is a copy of [pstack](https://github.com/cursor/plugins/tree/main/pstack) 0.15.36. |
-| `critique` | Review a diff, a PR, or a plan. `deep` uses more reviewers. `audit` reviews a full codebase. |
 | `distill` | Cut code by 2 to 4 times. Question each abstraction. Use strict types and discriminated unions. |
 | `fix` | Find the root cause of a bug, and fix it. |
 | `halve` | Delete half of a codebase with no change in behavior. |
 | `improve` | Review a diff or a PR. Fix the defects. Make the code smaller and stricter. Review it again. |
 | `invariants` | Find hidden invariants. Prove each one, or find a counterexample. |
 | `maintain-formal-verification-skill` | Update a formal check after the code changes, and tell drift from bugs. Only the user can start it. It is a copy of [pstack](https://github.com/cursor/plugins/tree/main/pstack) 0.15.36. |
-| `refactor` | Change the structure of code, but not its behavior. |
-| `ship` | Commit the staged changes. Open a draft PR after the user pushes. |
 | `speedup` | Make a target much faster. Measure each change. |
 
 ### Writing

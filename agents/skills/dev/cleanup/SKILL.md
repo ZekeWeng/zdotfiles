@@ -1,6 +1,6 @@
 ---
 name: cleanup
-description: Cleans up the local work of a merged PR. It removes the worktree and the local branch, and it updates the default branch and the child branches. It keeps a backup ref of each deleted branch. Use it after a PR merges. To find old branches and stashes first, use the changes skill.
+description: Cleans up the local work of a merged PR. It removes the worktree and the local branch, and it updates the default branch and the child branches. It keeps a backup ref of each deleted branch. Use it after a PR merges.
 ---
 
 # Cleanup

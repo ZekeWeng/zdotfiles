@@ -20,7 +20,7 @@ Read a Linear issue. Start work on it only when the user asks. The argument is a
 2. If the user only asked a question, answer it. Stop.
 3. If the user asks you to start work, recommend that you assign the issue to the user. Also recommend the In Progress state. Make these Linear changes only after approval.
 4. Make one branch and one PR for each sub-issue, unless the user asks for one PR. Use the branch and PR formats in the Style and conventions rules. If the work must use a different skill, tell the user which skill to start.
-5. Do the work. Run the tests. Commit with the ship skill.
+5. Do the work. Run the tests. Commit the changes.
 6. Obey the push rule and the PR rule in the Git workflow rules. Tell the user if the Linear integration can change the issue state.
 7. After the user pushes, open a draft PR with a title and a body. Use the formats in the Style and conventions rules.
 8. After the PR opens, recommend the Linear changes that the integration does not make.

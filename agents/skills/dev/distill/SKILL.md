@@ -1,6 +1,6 @@
 ---
 name: distill
-description: Cuts code to the smallest form that keeps its behavior. It questions each abstraction and cuts the branches and the lines by 2 to 4 times. It makes the types strict with discriminated unions. Use it when code is too large or too abstract. For a small structural change, use the refactor skill. For a bug, use the fix skill.
+description: Cuts code to the smallest form that keeps its behavior. It questions each abstraction and cuts the branches and the lines by 2 to 4 times. It makes the types strict with discriminated unions. Use it when code is too large or too abstract. For a small cleanup of changed code, use the simplify skill. For a bug, use the fix skill.
 ---
 
 # Distill

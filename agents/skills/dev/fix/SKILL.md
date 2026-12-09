@@ -1,6 +1,6 @@
 ---
 name: fix
-description: Finds the root cause of a bug from a GitHub issue or a description. It shows the cause with a test that fails, and makes the smallest fix. It stops after three failed fixes. Use it when the behavior is incorrect and you do not know the cause. To change structure only, use the refactor skill.
+description: Finds the root cause of a bug from a GitHub issue or a description. It shows the cause with a test that fails, and makes the smallest fix. It stops after three failed fixes. Use it when the behavior is incorrect and you do not know the cause. To change structure only, use the distill skill.
 ---
 
 # Fix
